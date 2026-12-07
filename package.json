@@ -79,7 +79,7 @@
     "typescript": "^4.9.5",
     "utf8": "^3.0.0",
     "webpack": "^5.113.0",
-    "webpack-dev-server": "5.2.5",
+    "webpack-dev-server": "5.2.6",
     "webpack-manifest-plugin": "^5.0.1",
     "workbox-webpack-plugin": "^7.4.1"
   },
