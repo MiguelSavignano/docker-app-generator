@@ -2,6 +2,34 @@
   background-color: #007bff;
 }
 
+.Navbar .app-nav-button,
+.Navbar .navbar-burger {
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.Navbar .app-nav-button {
+  color: #172941;
+}
+
+.Navbar .app-nav-button:hover,
+.Navbar .app-nav-button.is-active {
+  background: #e7effe;
+}
+
+@media (min-width: 1024px) {
+  .Navbar .app-nav-button {
+    color: #fff;
+  }
+
+  .Navbar .app-nav-button:hover,
+  .Navbar .app-nav-button.is-active {
+    background: #005fc4;
+  }
+}
+
 .Card {
   margin-bottom: 15px;
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
