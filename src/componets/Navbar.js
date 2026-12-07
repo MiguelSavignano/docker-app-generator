@@ -10,17 +10,16 @@ const Logo = () => (
 );
 
 const Burger = (props) => (
-  <a
-    role="button"
+  <button
+    type="button"
     aria-label="menu"
-    aria-expanded="false"
-    data-target="navbarBasicExample"
+    aria-controls="navbarBasicExample"
     {...props}
   >
     <span aria-hidden="true" />
     <span aria-hidden="true" />
     <span aria-hidden="true" />
-  </a>
+  </button>
 );
 
 const GithubRibbon = () => (
@@ -34,7 +33,7 @@ const GithubRibbon = () => (
   </a>
 );
 
-export const Navbar = () => {
+export const Navbar = ({ evaluating = false, onViewChange }) => {
   const [{ appMode }, dispatch] = useStateValue();
   const [active, toogleNavbar] = useState(false);
   const [selectedItem, setSelectedItem] = useState(appMode.label);
@@ -43,6 +42,8 @@ export const Navbar = () => {
     const form = initializeFormData(AppModes[name]);
     setSelectedItem(label);
     dispatch({ form, appMode: AppModes[name] });
+    onViewChange?.(false);
+    toogleNavbar(false);
   };
 
   return (
@@ -60,6 +61,7 @@ export const Navbar = () => {
             'is-active': active,
           })}
           onClick={() => toogleNavbar(!active)}
+          aria-expanded={active}
         />
       </div>
       <div
@@ -69,17 +71,32 @@ export const Navbar = () => {
         })}
       >
         <div className="navbar-start">
-          {Object.entries(AppModes).map(([file, { name, label }]) => (
-            <a
+          {Object.values(AppModes).map(({ name, label }) => (
+            <button
+              type="button"
               key={label}
-              className={classNames('navbar-item', {
-                'is-active': selectedItem === label,
+              className={classNames('navbar-item app-nav-button', {
+                'is-active': !evaluating && selectedItem === label,
               })}
+              aria-current={!evaluating && selectedItem === label ? 'page' : undefined}
               onClick={onClickNavbatItem({ name, label })}
             >
               {label}
-            </a>
+            </button>
           ))}
+          {onViewChange && (
+            <button
+              type="button"
+              className={classNames('navbar-item app-nav-button', { 'is-active': evaluating })}
+              aria-current={evaluating ? 'page' : undefined}
+              onClick={() => {
+                onViewChange(true);
+                toogleNavbar(false);
+              }}
+            >
+              Dockerfile evaluator
+            </button>
+          )}
         </div>
       </div>
       <div className="navbar-end">

@@ -1,0 +1,206 @@
+.docker-evaluator {
+  min-height: calc(100vh - 52px);
+  padding: clamp(1.25rem, 5vw, 4rem);
+  background: #f3f6fb;
+  color: #172941;
+}
+
+.evaluator-header,
+.evaluator-grid {
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+.evaluator-header {
+  margin-bottom: 1.75rem;
+}
+
+.evaluator-header h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 750;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.evaluator-header p {
+  margin-top: 0.6rem;
+  color: #45596f;
+}
+
+.evaluator-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.evaluator-panel {
+  background: #fff;
+  border: 1px solid #dce5ef;
+  border-radius: 0.85rem;
+  padding: clamp(1rem, 2.5vw, 1.6rem);
+  min-width: 0;
+  box-shadow: 0 2px 6px rgba(22, 42, 69, 0.05);
+}
+
+.evaluator-panel-heading,
+.evaluator-finding-heading,
+.evaluator-upload,
+.evaluator-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.evaluator-panel-heading,
+.evaluator-finding-heading {
+  justify-content: space-between;
+}
+
+.evaluator-panel-heading {
+  margin-bottom: 0.9rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.evaluator-upload {
+  position: relative;
+  margin-bottom: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.evaluator-upload span,
+.evaluator-actions span,
+.evaluator-scope {
+  color: #45596f;
+  font-size: 0.875rem;
+}
+
+.evaluator-file-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.evaluator-file-input:focus + label {
+  outline: 2px solid #164a9c;
+  outline-offset: 3px;
+}
+
+#dockerfile-source {
+  display: block;
+  width: 100%;
+  min-height: 18rem;
+  resize: vertical;
+  padding: 1rem;
+  background: #101c30;
+  color: #e4efff;
+  border: 1px solid #101c30;
+  border-radius: 0.55rem;
+  font: 0.875rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace;
+  tab-size: 2;
+}
+
+#dockerfile-source::placeholder {
+  color: #a4b5cb;
+}
+
+#dockerfile-source:focus-visible {
+  outline: 2px solid #1d5bc4;
+  outline-offset: 2px;
+}
+
+.evaluator-actions {
+  margin-top: 1rem;
+}
+
+.evaluator-error {
+  margin-top: 0.75rem;
+  color: #a02130;
+}
+
+.evaluator-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.evaluator-count {
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.35rem;
+  font-size: 0.875rem;
+}
+
+.evaluator-count strong {
+  margin-left: 0.25rem;
+  color: inherit;
+}
+
+.evaluator-count.error {
+  background: #fce8e9;
+  color: #941f2b;
+}
+
+.evaluator-count.warning {
+  background: #fff0d4;
+  color: #714306;
+}
+
+.evaluator-count.tip {
+  background: #e7effe;
+  color: #234981;
+}
+
+.evaluator-clear {
+  color: #135c43;
+  font-weight: 600;
+}
+
+.evaluator-finding {
+  margin: 0.65rem 0;
+  padding: 0.75rem 0.9rem;
+  background: #f7f9fc;
+  border-left: 3px solid #4474ca;
+  border-radius: 0.35rem;
+}
+
+.evaluator-finding.error {
+  border-color: #b83a46;
+}
+
+.evaluator-finding.warning {
+  border-color: #b47a20;
+}
+
+.evaluator-finding h3 {
+  font-weight: 700;
+}
+
+.evaluator-finding p {
+  margin-top: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.evaluator-scope {
+  margin-top: 1rem;
+  border-top: 1px solid #dce5ef;
+  padding-top: 0.75rem;
+}
+
+.evaluator-scope summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.evaluator-scope p {
+  margin: 0.5rem 0;
+}
+
+@media (max-width: 800px) {
+  .evaluator-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

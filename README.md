@@ -27,6 +27,10 @@ npm start
 - Nodejs server
 - Rails server
 
+### Dockerfile evaluator
+
+Open **Dockerfile evaluator** in the app, then upload or paste a Dockerfile. The browser checks common issues such as floating base image tags, possible credentials in build arguments, and shell-form startup commands. Findings explain the fix and link to the relevant line. Evaluation runs locally without building an image.
+
 ### Codex skills
 
 The skills inspect the target repository and use its actual dependencies, build steps, and runtime configuration to create Docker files.

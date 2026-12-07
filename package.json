@@ -36,6 +36,7 @@
     "codemirror": "^5.65.0",
     "css-loader": "7.1.4",
     "css-minimizer-webpack-plugin": "^7.0.4",
+    "dockerfile-ast": "0.7.1",
     "dotenv": "8.2.0",
     "dotenv-expand": "5.1.0",
     "ejs": "^3.1.8",
@@ -114,6 +115,9 @@
       "<rootDir>/src/**/*.{spec,test}.{js,jsx,ts,tsx}"
     ],
     "testEnvironment": "jsdom",
+    "testEnvironmentOptions": {
+      "customExportConditions": ["node", "node-addons"]
+    },
     "transform": {
       "^.+\\.(js|jsx|ts|tsx)$": "<rootDir>/node_modules/babel-jest",
       "^.+\\.css$": "<rootDir>/config/jest/cssTransform.js",
