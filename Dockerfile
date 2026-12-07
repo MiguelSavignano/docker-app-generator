@@ -1,5 +1,5 @@
 # BUILD STAGE
-FROM node:10.16.3-alpine as build
+FROM node:22-alpine AS build
 
 WORKDIR /app
 # Node modules cache layer

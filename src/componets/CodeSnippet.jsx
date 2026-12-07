@@ -9,7 +9,7 @@ import 'codemirror/mode/yaml/yaml'
 import { useStateValue } from '../state';
 
 const modeMapping = (fileName) => {
-  if (new RegExp('\.(yaml|yml)').test(fileName)){
+  if (/\.(yaml|yml)/.test(fileName)) {
     return 'yaml'
   }
   if (fileName === 'Dockerfile') {

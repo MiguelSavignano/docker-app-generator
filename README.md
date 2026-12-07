@@ -14,7 +14,8 @@ docker run --rm -p 8080:80 devmasx/docker-app-generator
 ### Development
 
 ```
-npm install
+nvm use
+npm ci
 npm start
 ```
 
