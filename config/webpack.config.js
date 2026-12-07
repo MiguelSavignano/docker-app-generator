@@ -283,6 +283,14 @@ module.exports = function(webpackEnv) {
           // back to the "file" loader at the end of the loader list.
           oneOf: [
             {
+              test: /\.svg$/i,
+              resourceQuery: /^\?react-component$/,
+              use: {
+                loader: require.resolve('@svgr/webpack'),
+                options: { exportType: 'named', svgo: false, titleProp: true, ref: true },
+              },
+            },
+            {
               test: /\.(bmp|gif|jpe?g|png)$/,
               type: 'asset',
               parser: { dataUrlCondition: { maxSize: imageInlineSizeLimit } },
@@ -304,8 +312,7 @@ module.exports = function(webpackEnv) {
                     {
                       loaderMap: {
                         svg: {
-                          ReactComponent:
-                            '@svgr/webpack?-svgo,+titleProp,+ref![path]',
+                          ReactComponent: '[path]?react-component',
                         },
                       },
                     },
