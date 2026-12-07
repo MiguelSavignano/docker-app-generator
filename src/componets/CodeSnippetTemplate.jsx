@@ -1,5 +1,5 @@
 import React from 'react';
-import ejs from 'ejs';
+import ejs from 'ejs/ejs.js';
 import * as Handlebars from 'handlebars';
 import { CodeSnippet } from './CodeSnippet';
 const base64 = require('base-64');
