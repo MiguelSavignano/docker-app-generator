@@ -48,7 +48,7 @@
     "handlebars": "^4.7.7",
     "html-webpack-plugin": "^5.6.0",
     "identity-obj-proxy": "3.0.0",
-    "jest": "24.9.0",
+    "jest": "30.5.2",
     "jest-environment-jsdom-fourteen": "1.0.1",
     "jest-resolve": "24.9.0",
     "jest-watch-typeahead": "0.4.2",
