@@ -27,6 +27,19 @@ npm start
 - Nodejs server
 - Rails server
 
+### Codex skills
+
+The skills inspect the target repository and use its actual dependencies, build steps, and runtime configuration to create Docker files.
+
+| Skill | Use it for |
+| --- | --- |
+| [`$dockerize-node`](.agents/skills/dockerize-node/SKILL.md) | Node servers with JavaScript or TypeScript, including private packages and optional registry CI |
+| [`$dockerize-react`](.agents/skills/dockerize-react/SKILL.md) | Static React builds served by Nginx or an existing Node server |
+| [`$dockerize-rails`](.agents/skills/dockerize-rails/SKILL.md) | Rails with PostgreSQL or MySQL, asset builds, and optional Sidekiq and Redis |
+| [`$dockerize-phoenix`](.agents/skills/dockerize-phoenix/SKILL.md) | Phoenix releases with built-in or Node-based assets and optional Ecto dependencies |
+
+To use these skills from a different project, copy the skill directories into your personal Codex skills directory, usually `~/.codex/skills`.
+
 ### Ejs helpers
 
 Use `-%>` Remove all safe-to-remove whitespace, including leading and trailing whitespace.
