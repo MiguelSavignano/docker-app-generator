@@ -39,7 +39,11 @@ module.exports = function(proxy, allowedHost) {
       disableDotRule: true,
       index: paths.publicUrlOrPath,
     },
-    proxy,
+    proxy: proxy?.map(({ context, logLevel, onProxyReq, onError, ...options }) => ({
+      ...options,
+      pathFilter: context,
+      on: { proxyReq: onProxyReq, error: onError },
+    })),
     setupMiddlewares(middlewares, devServer) {
       devServer.app.use(errorOverlayMiddleware());
       if (fs.existsSync(paths.proxySetup)) {
