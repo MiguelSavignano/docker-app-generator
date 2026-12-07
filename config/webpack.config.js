@@ -421,7 +421,7 @@ module.exports = function(webpackEnv) {
               ),
             },
             {
-              exclude: [/\.(js|mjs|jsx|ts|tsx)$/, /\.html$/, /\.json$/],
+              exclude: [/\.(js|cjs|mjs|jsx|ts|tsx)$/, /\.html$/, /\.json$/],
               scheme: { not: 'data' },
               type: 'asset/resource',
             },
